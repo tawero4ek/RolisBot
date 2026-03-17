@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пример с выпадающим меню и дополнительным блоком</title>
+    <style>
+        .menu-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-button {
+            width: 200px;
+            height: 48px;
+            background-color: #ccc;
+            border: 1px solid #aaa;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-button span {
+            display: block;
+            line-height: 48px;
+            text-align: center;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 200px;
+            border: 1px solid #aaa;
+            background-color: #fff;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .dropdown-menu td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-menu td:hover {
+            background-color: #f5f5f5;
+        }
+
+        .dropdown-menu .selected {
+            background-color: #d9edf7;
+        }
+
+        .additional-block {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+
+        .additional-block img {
+            width: 20px;
+        }
+
+        .button {
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .button img {
+            margin-right: 8px;
+        }
+
+        .button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .button.active {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-container">
+        <div class="menu-button" id="menuButton">
+            <span id="selectedOption">Выберите терминал</span>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+            <table>
+                <tbody>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>ПКТ</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>ЛП Янино</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>Моби Дик</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>НЕВА-МЕТАЛЛ</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>Логистика-Терминал</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>УЛКТ</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>МПК ЮГ-2</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>ПЕТРОЛЕСПОРТ</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>НУТЭП</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>РОЛИС-АВТО</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>Личный кабинет</span></td>
+                    </tr>
+                    <tr>
+                        <td class="gwt-MenuItem"><span>Документы терминалов</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Дополнительный блок -->
+    <div class="additional-block">
+        <div class="v-slot v-slot-ekp-widget-doc">
+            <div class="v-verticallayout v-layout v-vertical v-widget v-has-width ekp-widget-doc v-verticallayout-ekp-widget-doc"
+                style="width: 100%;">
+                <div class="v-slot v-slot-ekp_menu_item_active">
+                    <div class="v-horizontallayout v-layout v-horizontal v-widget v-has-width ekp_menu_item_active v-horizontallayout-ekp_menu_item_active"
+                        style="width: 100%;">
+                        <div class="v-expand" style="padding-left: 48px;">
+                            <div class="v-slot" style="margin-left: -48px;">
+                                <img class="v-image v-widget v-has-width"
+                                    src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/departure-2.svg"
+                                    alt="" style="width: 20px;">
+                            </div>
+                            <div class="v-spacing"></div>
+                            <div class="v-slot v-slot-ekp_menu_item_label v-slot-hover-pointer" style="width: 100%;">
+                                <button class="button">
+                                    <div class="v-label v-widget ekp_menu_item_label v-label-ekp_menu_item_label hover-pointer v-label-hover-pointer v-has-width"
+                                        style="width: 100%;">Вывоз контейнеров</div>
+                                </button>
+                            </div>
+                            <div class="v-spacing"></div>
+                            <div class="v-slot">
+                                <div class="v-link v-widget v-has-width v-has-height"
+                                    style="width: 16px; height: 16px;">
+                                    <a><img class="v-icon"
+                                            src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/arrow_active_down.svg"><span></span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="v-slot">
+                    <div class="v-verticallayout v-layout v-vertical v-widget v-has-width" style="width: 100%;">
+                        <div class="v-slot v-slot-ekp_menu_item_service">
+                            <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                style="width: 100%;">
+                                <div class="v-expand" style="padding-left: 48px;">
+                                    <div class="v-slot" style="margin-left: -48px;">
+                                        <img class="v-image v-widget v-has-width" src="" alt="" style="width: 20px;">
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                        style="width: 100%;">
+                                        <button class="button">
+                                            <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                style="width: 100%;">Получение ДУ</div>
+                                        </button>
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-link">
+                                        <div tabindex="0" role="button"
+                                            class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                            style="width: 16px; height: 16px;">
+                                            <span class="v-button-wrap">
+                                                <img class="v-icon"
+                                                    src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                    alt="">
+                                                <span class="v-button-caption"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="v-slot v-slot-ekp_menu_item_service_active">
+                            <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service_active v-horizontallayout-ekp_menu_item_service_active v-has-width"
+                                style="width: 100%;">
+                                <div class="v-expand" style="padding-left: 48px;">
+                                    <div class="v-slot" style="margin-left: -48px;">
+                                        <img class="v-image v-widget v-has-width" src="" alt="" style="width: 20px;">
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                        style="width: 100%;">
+                                        <button class="button">
+                                            <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                style="width: 100%;">Автомобильные визиты - вывоз груза</div>
+                                        </button>
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-link">
+                                        <div tabindex="0" role="button"
+                                            class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                            style="width: 16px; height: 16px;">
+                                            <span class="v-button-wrap">
+                                                <img class="v-icon"
+                                                    src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/favourite_active.svg"
+                                                    alt="">
+                                                <span class="v-button-caption"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="v-slot v-slot-ekp_menu_item_service">
+                            <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                style="width: 100%;">
+                                <div class="v-expand" style="padding-left: 48px;">
+                                    <div class="v-slot" style="margin-left: -48px;">
+                                        <img class="v-image v-widget v-has-width" src="" alt="" style="width: 20px;">
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                        style="width: 100%;"><button class="button">
+                                            <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                style="width: 100%;">Подтверждение номинации экспедитором</div>
+                                        </button>
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-link">
+                                        <div tabindex="0" role="button"
+                                            class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                            style="width: 16px; height: 16px;">
+                                            <span class="v-button-wrap">
+                                                <img class="v-icon"
+                                                    src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                    alt="">
+                                                <span class="v-button-caption"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="v-slot v-slot-ekp_menu_item_service">
+                            <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                style="width: 100%;">
+                                <div class="v-expand" style="padding-left: 48px;">
+                                    <div class="v-slot" style="margin-left: -48px;">
+                                        <img class="v-image v-widget v-has-width" src="" alt="" style="width: 20px;">
+                                    </div>
+                                    <div class="v-spacing"></div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                        style="width: 100%;"><button class="button">
+                                            <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                style="width: 100%;">Заявка на вывоз импорта в режиме таможенного
+                                                транзита
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="v-spacing"></div>
+                                <div class="v-slot v-slot-link">
+                                    <div tabindex="0" role="button"
+                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                        style="width: 16px; height: 16px;">
+                                        <span class="v-button-wrap">
+                                            <img class="v-icon"
+                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                alt="">
+                                            <span class="v-button-caption"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="v-slot v-slot-ekp_menu_item_service">
+                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                            style="width: 100%;">
+                            <div class="v-expand" style="padding-left: 48px;">
+                                <div class="v-slot" style="margin-left: -48px;">
+                                    <img class="v-image v-widget v-has-width" src="" alt="" style="width: 20px;">
+                                </div>
+                                <div class="v-spacing"></div>
+                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                    style="width: 100%;"><button class="button">
+                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                            style="width: 100%;">Выпуск накладной для вывозимых товаров</div>
+                                    </button>
+                                </div>
+                                <div class="v-spacing"></div>
+                                <div class="v-slot v-slot-link">
+                                    <div tabindex="0" role="button"
+                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                        style="width: 16px; height: 16px;">
+                                        <span class="v-button-wrap">
+                                            <img class="v-icon"
+                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                alt="">
+                                            <span class="v-button-caption"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="v-slot v-slot-ekp_menu_item_service">
+                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                            style="width: 100%;">
+                            <div class="v-expand" style="padding-left: 48px;">
+                                <div class="v-slot" style="margin-left: -48px;">
+                                    <img class="v-image v-widget v-has-width" src="" alt="" style="width: 20px;">
+                                </div>
+                                <div class="v-spacing"></div>
+                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                    style="width: 100%;"><button class="button">
+                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                            style="width: 100%;">Оплата по инвойсу</div>
+                                    </button>
+                                </div>
+                                <div class="v-spacing"></div>
+                                <div class="v-slot v-slot-link">
+                                    <div tabindex="0" role="button"
+                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                        style="width: 16px; height: 16px;">
+                                        <span class="v-button-wrap">
+                                            <img class="v-icon"
+                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                alt="">
+                                            <span class="v-button-caption"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Новый блок начинается здесь -->
+                    <div class="v-slot v-slot-ekp-widget-doc">
+                        <div class="v-verticallayout v-layout v-vertical v-widget v-has-width ekp-widget-doc v-verticallayout-ekp-widget-doc"
+                            style="width: 100%;">
+                            <div class="v-slot v-slot-ekp_menu_item">
+                                <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item v-horizontallayout-ekp_menu_item v-has-width"
+                                    style="width: 100%;">
+                                    <div class="v-expand" style="padding-left: 48px;">
+                                        <div class="v-slot" style="margin-left: -48px;">
+                                            <img class="v-image v-widget v-has-width"
+                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/coming.svg"
+                                                alt="" style="width: 20px;">
+                                        </div>
+                                        <div class="v-spacing"></div>
+                                        <div class="v-slot v-slot-ekp_menu_item_label v-slot-hover-pointer"
+                                            style="width: 100%;"><button class="button">
+                                                <div class="v-label v-widget ekp_menu_item_label v-label-ekp_menu_item_label hover-pointer v-label-hover-pointer v-has-width"
+                                                    style="width: 100%;">Ввоз контейнеров</div>
+                                            </button>
+                                        </div>
+                                        <div class="v-spacing"></div>
+                                        <div class="v-slot">
+                                            <div class="v-link v-widget v-has-width v-has-height"
+                                                style="width: 16px; height: 16px;">
+                                                <a><img class="v-icon"
+                                                        src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/arrow_down.svg"><span></span></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="v-slot">
+                                <div class="v-verticallayout v-layout v-vertical v-widget v-has-width"
+                                    style="width: 100%;">
+                                    <div class="v-slot v-slot-ekp_menu_item_service">
+                                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                            style="width: 100%;">
+                                            <div class="v-expand" style="padding-left: 48px;">
+                                                <div class="v-slot" style="margin-left: -48px;">
+                                                    <img class="v-image v-widget v-has-width" src="" alt=""
+                                                        style="width: 20px;">
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                                    style="width: 100%;"><button class="button">
+                                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                            style="width: 100%;">Автомобильные визиты - порожние
+                                                            контейнеры
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-link">
+                                                    <div tabindex="0" role="button"
+                                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                                        style="width: 16px; height: 16px;">
+                                                        <span class="v-button-wrap">
+                                                            <img class="v-icon"
+                                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                                alt="">
+                                                            <span class="v-button-caption"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service">
+                                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                            style="width: 100%;">
+                                            <div class="v-expand" style="padding-left: 48px;">
+                                                <div class="v-slot" style="margin-left: -48px;">
+                                                    <img class="v-image v-widget v-has-width" src="" alt=""
+                                                        style="width: 20px;">
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                                    style="width: 100%;"><button class="button">
+                                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                            style="width: 100%;">Автомобильные визиты - гружёный экспорт
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-link">
+                                                    <div tabindex="0" role="button"
+                                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                                        style="width: 16px; height: 16px;">
+                                                        <span class="v-button-wrap">
+                                                            <img class="v-icon"
+                                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                                alt="">
+                                                            <span class="v-button-caption"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service">
+                                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                            style="width: 100%;">
+                                            <div class="v-expand" style="padding-left: 48px;">
+                                                <div class="v-slot" style="margin-left: -48px;">
+                                                    <img class="v-image v-widget v-has-width" src="" alt=""
+                                                        style="width: 20px;">
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                                    style="width: 100%;"><button class="button">
+                                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                            style="width: 100%;">Поручения на отгрузку (общий)</div>
+                                                    </button>
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-link">
+                                                    <div tabindex="0" role="button"
+                                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                                        style="width: 16px; height: 16px;">
+                                                        <span class="v-button-wrap">
+                                                            <img class="v-icon"
+                                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                                alt="">
+                                                            <span class="v-button-caption"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service">
+                                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                            style="width: 100%;">
+                                            <div class="v-expand" style="padding-left: 48px;">
+                                                <div class="v-slot" style="margin-left: -48px;">
+                                                    <img class="v-image v-widget v-has-width" src="" alt=""
+                                                        style="width: 20px;">
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                                    style="width: 100%;"><button class="button">
+                                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                            style="width: 100%;">История пребывания контейнера на
+                                                            терминале
+                                                            (Экспорт)</div>
+                                                    </button>
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-link">
+                                                    <div tabindex="0" role="button"
+                                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                                        style="width: 16px; height: 16px;">
+                                                        <span class="v-button-wrap">
+                                                            <img class="v-icon"
+                                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                                alt="">
+                                                            <span class="v-button-caption"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service">
+                                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                            style="width: 100%;">
+                                            <div class="v-expand" style="padding-left: 48px;">
+                                                <div class="v-slot" style="margin-left: -48px;">
+                                                    <img class="v-image v-widget v-has-width" src="" alt=""
+                                                        style="width: 20px;">
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                                    style="width: 100%;"><button class="button">
+                                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                            style="width: 100%;">История пребывания трейлера на
+                                                            терминале</div>
+                                                    </button>
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-link">
+                                                    <div tabindex="0" role="button"
+                                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                                        style="width: 16px; height: 16px;">
+                                                        <span class="v-button-wrap">
+                                                            <img class="v-icon"
+                                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                                alt="">
+                                                            <span class="v-button-caption"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="v-slot v-slot-ekp_menu_item_service">
+                                        <div class="v-horizontallayout v-layout v-horizontal v-widget ekp_menu_item_service v-horizontallayout-ekp_menu_item_service v-has-width"
+                                            style="width: 100%;">
+                                            <div class="v-expand" style="padding-left: 48px;">
+                                                <div class="v-slot" style="margin-left: -48px;">
+                                                    <img class="v-image v-widget v-has-width" src="" alt=""
+                                                        style="width: 20px;">
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-ekp_menu_item_service_label v-slot-hover-pointer"
+                                                    style="width: 100%;"><button class="button">
+                                                        <div class="v-label v-widget ekp_menu_item_service_label v-label-ekp_menu_item_service_label hover-pointer v-label-hover-pointer v-has-width"
+                                                            style="width: 100%;">Справка о букинге</div>
+                                                    </button>
+                                                </div>
+                                                <div class="v-spacing"></div>
+                                                <div class="v-slot v-slot-link">
+                                                    <div tabindex="0" role="button"
+                                                        class="v-button v-widget link v-button-link v-has-width v-has-height"
+                                                        style="width: 16px; height: 16px;">
+                                                        <span class="v-button-wrap">
+                                                            <img class="v-icon"
+                                                                src="https://www.rlisystems.ru/conterra/VAADIN/themes/rwp_theme_rolis/../utils-icons/images/icons/menu/no_favourite_default.svg"
+                                                                alt="">
+                                                            <span class="v-button-caption"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="v-slot">
+                                <input id="subContains:carvisitImpNAChoper:j_id_jsp_827696035_96"
+                                    name="subContains:carvisitImpNAChoper:j_id_jsp_827696035_96" type="submit"
+                                    value="Создать визит" class="btn btn-standart me-2">
+                            </div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-auto">
+                                <span class="head_2">Редактирование визита</span>
+                            </div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-auto"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-auto">
+                                <span class="text-nowrap form-label">Территория обработки:</span>
+                            </div>
+                            <div class="col-auto me-auto">
+                                <span class="form-label table-nonfluid">Шушары</span>
+                            </div>
+                            <div class="col-auto"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="row mb-2"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="row mb-2">
+                                    <div class="col-auto">
+                                        <span class="head_3">Общие сведения</span>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-1">
+                                        <span class="text-nowrap form-label">Номер машины <span
+                                                style="color: red;">*</span>:</span>
+                                        <input id="subContains:carvisitImpNAHead:carNo"
+                                            name="subContains:carvisitImpNAHead:carNo" type="text" value=""
+                                            onkeyup="toUpper(this);" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="row mb-2">
+                                    <div class="col-auto">
+                                        <span class="head_3">Сведения о водителе</span>
+                                    </div>
+                                </div>
+                                <div id="subContains:carvisitImpNAHead:tbPn" class="row">
+                                    <div class="col">
+                                        <div class="row mb-2">
+                                            <div class="col-auto">
+                                                <span class="form-label me-1">Серия паспорта <span
+                                                        style="color: red;">*</span>:</span>
+                                                <input id="subContains:carvisitImpNAHead:dPSer"
+                                                    name="subContains:carvisitImpNAHead:dPSer" type="text" value=""
+                                                    class="form-control"
+                                                    onchange="A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'control':this,'similarityGroupingId':'subContains:carvisitImpNAHead:j_id_jsp_1249178646_64','parameters':{'ajaxSingle':'subContains:carvisitImpNAHead:dPSer','subContains:carvisitImpNAHead:j_id_jsp_1249178646_64':'subContains:carvisitImpNAHead:j_id_jsp_1249178646_64'} ,'containerId':'j_id_jsp_1242711492_0'} )">
+                                                <span class="text-block text-muted">пример: 40 00</span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <span class="form-label me-1">Номер паспорта <span
+                                                        style="color: red;">*</span>:</span>
+                                                <input id="subContains:carvisitImpNAHead:dPNom"
+                                                    name="subContains:carvisitImpNAHead:dPNom" type="text" value=""
+                                                    class="form-control"
+                                                    onchange="A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'control':this,'similarityGroupingId':'subContains:carvisitImpNAHead:j_id_jsp_1249178646_70','parameters':{'subContains:carvisitImpNAHead:j_id_jsp_1249178646_70':'subContains:carvisitImpNAHead:j_id_jsp_1249178646_70','ajaxSingle':'subContains:carvisitImpNAHead:dPNom'} ,'containerId':'j_id_jsp_1242711492_0'} )">
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-auto">
+                                                <input class="btn btn-standart me-2"
+                                                    id="subContains:carvisitImpNAHead:tbDrvFind"
+                                                    name="subContains:carvisitImpNAHead:tbDrvFind"
+                                                    onclick="A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'similarityGroupingId':'subContains:carvisitImpNAHead:tbDrvFind','parameters':{'ajaxSingle':'subContains:carvisitImpNAHead:tbDrvFind','subContains:carvisitImpNAHead:tbDrvFind':'subContains:carvisitImpNAHead:tbDrvFind'} ,'containerId':'j_id_jsp_1242711492_0'} );return false;"
+                                                    value="Найти водителя" title="Проверить инструктаж ТБ"
+                                                    type="button">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-3">
+                                        <span class="form-label me-1">ФИО водителя <span
+                                                style="color: red;">*</span>:</span>
+                                        <input id="subContains:carvisitImpNAHead:dName"
+                                            name="subContains:carvisitImpNAHead:dName" type="text" value=""
+                                            onkeyup="toUpper(this);" class="form-control">
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="form-label me-1">Телефон водителя <span
+                                                style="color: red;">*</span>:</span>
+                                        <input id="subContains:carvisitImpNAHead:dPhone"
+                                            name="subContains:carvisitImpNAHead:dPhone" type="text"
+                                            class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-1"><span class="form-label me-1">Паспорт <span
+                                                style="color: red;">*</span>:</span><input
+                                            id="subContains:carvisitImpNAHead:dPsp"
+                                            name="subContains:carvisitImpNAHead:dPsp" type="text" value=""
+                                            class="form-control"><span class="text-muted">пример: <span
+                                                style="white-space: nowrap;">40 00
+                                                000000</span></span></div>
+                                    <div class="col-2"><span class="form-label me-1">Дата выдачи <span
+                                                style="color: red;">*</span>:</span>
+                                        <div class="d-block m-0 p-0"><span
+                                                id="subContains:carvisitImpNAHead:datePspPopup"><input
+                                                    class="rich-calendar-input "
+                                                    id="subContains:carvisitImpNAHead:datePspInputDate"
+                                                    name="subContains:carvisitImpNAHead:datePspInputDate" size="10"
+                                                    style="vertical-align: middle; " type="text"><img alt=""
+                                                    class="rich-calendar-button "
+                                                    id="subContains:carvisitImpNAHead:datePspPopupButton"
+                                                    style="vertical-align: middle"
+                                                    src="/webiom/Template/Images/ekp/calendar.png"><input
+                                                    autocomplete="off"
+                                                    id="subContains:carvisitImpNAHead:datePspInputCurrentDate"
+                                                    name="subContains:carvisitImpNAHead:datePspInputCurrentDate"
+                                                    style="display:none" type="hidden" value="07/2024"></span>
+                                            <div id="subContains:carvisitImpNAHead:datePspIFrame"
+                                                style="display: none;"></div>
+                                            <table id="subContains:carvisitImpNAHead:datePsp" border="0" cellpadding="0"
+                                                cellspacing="0"
+                                                class="rich-calendar-exterior rich-calendar-popup undefined"
+                                                style="display:none; position:absolute;z-index: 3;"
+                                                onclick="$('subContains:carvisitImpNAHead:datePsp').component.skipEventOnCollapse=true;">
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="rich-calendar-header" colspan="8"
+                                                            id="subContains:carvisitImpNAHead:datePspHeader">
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekDay">
+                                                        <td class="rich-calendar-days"><br></td>
+                                                        <td class="rich-calendar-days"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell0">
+                                                            Пн</td>
+                                                        <td class="rich-calendar-days"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell1">
+                                                            Вт</td>
+                                                        <td class="rich-calendar-days"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell2">
+                                                            Ср</td>
+                                                        <td class="rich-calendar-days"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell3">
+                                                            Чт</td>
+                                                        <td class="rich-calendar-days"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell4">
+                                                            Пт</td>
+                                                        <td class="rich-calendar-days rich-calendar-weekends"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell5">
+                                                            Сб</td>
+                                                        <td class="rich-calendar-days rich-calendar-weekends rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspWeekDayCell6">
+                                                            Вс</td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekNum1">
+                                                        <td class="rich-calendar-week "
+                                                            id="subContains:carvisitImpNAHead:datePspWeekNumCell1">1
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell0"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell1"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell2"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell3"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell4"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell5"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell6"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekNum2">
+                                                        <td class="rich-calendar-week "
+                                                            id="subContains:carvisitImpNAHead:datePspWeekNumCell2">2
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell7"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell8"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell9"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell10"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell11"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell12"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell13"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekNum3">
+                                                        <td class="rich-calendar-week "
+                                                            id="subContains:carvisitImpNAHead:datePspWeekNumCell3">3
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell14"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell15"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell16"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell17"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell18"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell19"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell20"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekNum4">
+                                                        <td class="rich-calendar-week "
+                                                            id="subContains:carvisitImpNAHead:datePspWeekNumCell4">4
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell21"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell22"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell23"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell24"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell25"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell26"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell27"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekNum5">
+                                                        <td class="rich-calendar-week "
+                                                            id="subContains:carvisitImpNAHead:datePspWeekNumCell5">5
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell28"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell29"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell30"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell31"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell32"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell33"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-calendar-cell-size rich-calendar-cell rich-calendar-holly rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell34"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                    </tr>
+                                                    <tr id="subContains:carvisitImpNAHead:datePspWeekNum6">
+                                                        <td class="rich-calendar-week rich-bottom-cell "
+                                                            id="subContains:carvisitImpNAHead:datePspWeekNumCell6">6
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell35"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell36"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell37"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell38"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell39"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell rich-calendar-holly"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell40"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                        <td class="rich-bottom-cell rich-calendar-cell-size rich-calendar-cell rich-calendar-holly rich-right-cell"
+                                                            id="subContains:carvisitImpNAHead:datePspDayCell41"
+                                                            onclick="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnClick(event, this);"
+                                                            onmouseover="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOver(event, this);"
+                                                            onmouseout="$('subContains:carvisitImpNAHead:datePsp').component.eventCellOnMouseOut(event, this);">
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="rich-calendar-footer" colspan="8"
+                                                            id="subContains:carvisitImpNAHead:datePspFooter">
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div id="subContains:carvisitImpNAHead:datePspScript"
+                                                style="display: none;">
+                                                <script type="text/javascript">< !-
+                                                        Richfaces.Calendar.addLocale('ru_RU', { 'weekDayLabels': ['\u0432\u043E\u0441\u043A\u0440\u0435\u0441\u0435\u043D\u044C\u0435', '\u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A', '\u0432\u0442\u043E\u0440\u043D\u0438\u043A', '\u0441\u0440\u0435\u0434\u0430', '\u0447\u0435\u0442\u0432\u0435\u0440\u0433', '\u043F\u044F\u0442\u043D\u0438\u0446\u0430', '\u0441\u0443\u0431\u0431\u043E\u0442\u0430'], 'weekDayLabelsShort': ['\u0412\u0441', '\u041F\u043D', '\u0412\u0442', '\u0421\u0440', '\u0427\u0442', '\u041F\u0442', '\u0421\u0431'], 'monthLabels': ['\u042F\u043D\u0432\u0430\u0440\u044C', '\u0424\u0435\u0432\u0440\u0430\u043B\u044C', '\u041C\u0430\u0440\u0442', '\u0410\u043F\u0440\u0435\u043B\u044C', '\u041C\u0430\u0439', '\u0418\u044E\u043D\u044C', '\u0418\u044E\u043B\u044C', '\u0410\u0432\u0433\u0443\u0441\u0442', '\u0421\u0435\u043D\u0442\u044F\u0431\u0440\u044C', '\u041E\u043A\u0442\u044F\u0431\u0440\u044C', '\u041D\u043E\u044F\u0431\u0440\u044C', '\u0414\u0435\u043A\u0430\u0431\u0440\u044C'], 'monthLabelsShort': ['\u044F\u043D\u0432', '\u0444\u0435\u0432', '\u043C\u0430\u0440', '\u0430\u043F\u0440', '\u043C\u0430\u0439', '\u0438\u044E\u043D', '\u0438\u044E\u043B', '\u0430\u0432\u0433', '\u0441\u0435\u043D', '\u043E\u043A\u0442', '\u043D\u043E\u044F', '\u0434\u0435\u043A'], 'minDaysInFirstWeek': 1, 'firstWeekDay': 1 });
+                                                    new Calendar('subContains:carvisitImpNAHead:datePsp',
+                                                        "ru_RU", { 'currentDate': new Date(2024, 6, 25), 'datePattern': 'dd.MM.yyyy', 'labels': { 'apply': '\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C', 'clean': '\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C', 'today': '\u0421\u0435\u0433\u043E\u0434\u043D\u044F', 'ok': '\u041E\u041A', 'cancel': '\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C', 'close': '\u0417\u0430\u043A\u0440\u044B\u0442\u044C' }, 'enableManualInput': true }, {}).load();
+                                                    //--></script>
+                                            </div>
+                                        </div><span id="subContains:carvisitImpNAHead:j_id_jsp_1249178646_96"
+                                            style="display:none">
+                                            <script type="text/javascript">< !-
+                                                    new Richfaces.hotKey('subContains:carvisitImpNAHead:j_id_jsp_1249178646_96', 'return', '#subContains\\:carvisitImpNAHead\\:datePsp', { timing: 'immediate' }, function (event) { });
+                                                //--></script>
+                                        </span>
+                                    </div>
+                                    <div class="col-2"><span class="form-label me-1">Кем выдан <span
+                                                style="color: red;">*</span>:</span><textarea
+                                            name="subContains:carvisitImpNAHead:dGB"
+                                            id="subContains:carvisitImpNAHead:dGB" rows="3"
+                                            class="form-control"></textarea></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col">
+                                <div class="row mb-2">
+                                    <div class="col-auto"><span class="head_3">Контейнеры для вывоза</span></div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-auto"><input id="subContains:carvisitImpNAHead:addButton"
+                                            name="subContains:carvisitImpNAHead:addButton" type="submit"
+                                            value="Добавить" title="Добавить контейнер" class="btn btn-standart me-2">
+                                    </div>
+                                </div>
+                                <div class="row row-cols-1 mb-2">
+                                    <div class="col">
+                                        <div class="table-responsive">
+                                            <table id="subContains:carvisitImpNAHead:modelDInstrs"
+                                                class="tablesorter-rolis mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col"><span class="header">Индекс</span></th>
+                                                        <th scope="col"><span class="header">Номер</span></th>
+                                                        <th scope="col"><span class="header">Контейнеровладелец</span>
+                                                        </th>
+                                                        <th scope="col"><span class="header">Релиз-ордер</span></th>
+                                                        <th scope="col"><span class="header">Тип</span></th>
+                                                        <th scope="col"><span class="header">Получатель груза</span>
+                                                        </th>
+                                                        <th scope="col"><span class="header">Действия</span></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="subContains:carvisitImpNAHead:modelDInstrs:tbody_element">
+                                                    <tr>
+                                                        <td></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="row mb-2">
+                                    <div class="col-auto"><span class="head_3">Тайм-слот</span></div>
+                                </div>
+                                <div id="subContains:carvisitImpNAHead:slotsPanel" class="row">
+                                    <div class="col">
+                                        <div class="row mb-2">
+                                            <div class="col-auto"><span class="form-label me-3">Выбранный временной
+                                                    слот:</span></div>
+                                            <div class="col-auto"><span class="ts-panel ts-not-selected">&nbsp; слот
+                                                    не выбран &nbsp;</span>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-auto"><span id="subContains:carvisitImpNAHead:refrTime"
+                                                    class="form-label">Состояние
+                                                    расписания на: 09:22:20</span></div>
+                                            <div class="col-auto"><input class="iconStyle mx-2"
+                                                    id="subContains:carvisitImpNAHead:refreshSlot"
+                                                    name="subContains:carvisitImpNAHead:refreshSlot"
+                                                    onclick="local_onSlotsUpdateStart();A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'oncomplete':function(request,event,data){local_onSlotsUpdateComplete()},'similarityGroupingId':'subContains:carvisitImpNAHead:refreshSlot','parameters':{'subContains:carvisitImpNAHead:refreshSlot':'subContains:carvisitImpNAHead:refreshSlot'} ,'containerId':'j_id_jsp_1242711492_0'} );return false;"
+                                                    style="margin-bottom: 0.25rem" title="Обновить расписание"
+                                                    type="image" src="/webiom/Template/Images/ekp/refresh.png"
+                                                    value="Обновить"></div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-auto">
+                                                <table id="subContains:carvisitImpNAHead:feed" border="1"
+                                                    cellpadding="0" class="tablesorter-rolis table-nonfluid ts-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th><span id="subContains:carvisitImpNAHead:feed:hcID">С
+                                                                    <br> По</span></th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:0_0:hID">00:00
+                                                                    - 03:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:1_1:hID">03:00
+                                                                    - 06:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:2_2:hID">06:00
+                                                                    - 09:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:3_3:hID">09:00
+                                                                    - 12:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:4_4:hID">12:00
+                                                                    - 15:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:5_5:hID">15:00
+                                                                    - 18:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:6_6:hID">18:00
+                                                                    - 21:00</span>
+                                                            </th>
+                                                            <th><span
+                                                                    id="subContains:carvisitImpNAHead:feed:cols:7_7:hID">21:00
+                                                                    - 00:00</span>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="subContains:carvisitImpNAHead:feed:tbody_element">
+                                                        <tr id="tableRow">
+                                                            <td class="feedHeader"><span
+                                                                    id="subContains:carvisitImpNAHead:feed:0:dID">25.07.2024</span>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <script type="text/javascript">< !-
+
+
+                                                                        function oamSetHiddenInput(formname, name, value) {
+                                                                            var form = document.forms[formname];
+                                                                            if (typeof form == 'undefined') {
+                                                                                form = document.getElementById(formName);
+                                                                            }
+
+                                                                            if (typeof form.elements[name] != 'undefined' && (form.elements[name].nodeName == 'INPUT' || form.elements[name].nodeName == 'input')) {
+                                                                                form.elements[name].value = value;
+                                                                            }
+                                                                            else {
+                                                                                var newInput = document.createElement('input');
+                                                                                newInput.setAttribute('type', 'hidden');
+                                                                                newInput.setAttribute('id', name);
+                                                                                newInput.setAttribute('name', name);
+                                                                                newInput.setAttribute('value', value);
+                                                                                form.appendChild(newInput);
+                                                                            }
+
+                                                                        }
+
+
+                                                                    function oamClearHiddenInput(formname, name, value) {
+                                                                        var form = document.forms[formname];
+                                                                        if (typeof form == 'undefined') {
+                                                                            form = document.getElementById(formName);
+                                                                        }
+
+                                                                        var hInput = form.elements[name];
+                                                                        if (typeof hInput != 'undefined') {
+                                                                            form.removeChild(hInput);
+                                                                        }
+
+                                                                    }
+
+                                                                    function oamSubmitForm(formName, linkId, target, params) {
+
+                                                                        var clearFn = 'clearFormHiddenParams_' + formName.replace(/-/g, '\$:').replace(/:/g, '_');
+                                                                        if (typeof window[clearFn] == 'function') {
+                                                                            window[clearFn](formName);
+                                                                        }
+
+                                                                        var form = document.forms[formName];
+                                                                        if (typeof form == 'undefined') {
+                                                                            form = document.getElementById(formName);
+                                                                        }
+
+                                                                        var oldTarget = form.target;
+                                                                        if (target != null) {
+
+                                                                            form.target = target;
+                                                                        }
+                                                                        if ((typeof params != 'undefined') && params != null) {
+
+                                                                            for (var i = 0, param; (param = params[i]); i++) {
+                                                                                oamSetHiddenInput(formName, param[0], param[1]);
+                                                                            }
+
+                                                                        }
+
+                                                                        oamSetHiddenInput(formName, formName + ':' + '_idcl', linkId);
+
+                                                                        if (form.onsubmit) {
+                                                                            var result = form.onsubmit();
+                                                                            if ((typeof result == 'undefined') || result) {
+                                                                                try {
+                                                                                    form.submit();
+                                                                                }
+                                                                                catch (e) { }
+                                                                            }
+
+                                                                        }
+                                                                        else {
+                                                                            try {
+                                                                                form.submit();
+                                                                            }
+                                                                            catch (e) { }
+                                                                        }
+
+                                                                        form.target = oldTarget;
+                                                                        if ((typeof params != 'undefined') && params != null) {
+
+                                                                            for (var i = 0, param; (param = params[i]); i++) {
+                                                                                oamClearHiddenInput(formName, param[0], param[1]);
+                                                                            }
+
+                                                                        }
+
+                                                                        oamClearHiddenInput(formName, formName + ':' + '_idcl', linkId); return false;
+                                                                    }
+
+
+                                                                    //--></script><a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:0:cols:3_3:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">35</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:0:cols:4_4:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">37</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:0:cols:5_5:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:0:cols:6_6:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:0:cols:7_7:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr id="tableRow">
+                                                            <td class="feedHeader"><span
+                                                                    id="subContains:carvisitImpNAHead:feed:1:dID">26.07.2024</span>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:0_0:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">39</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:1_1:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:2_2:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">38</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:3_3:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:4_4:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:5_5:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:6_6:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:1:cols:7_7:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr id="tableRow">
+                                                            <td class="feedHeader"><span
+                                                                    id="subContains:carvisitImpNAHead:feed:2:dID">27.07.2024</span>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:0_0:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:1_1:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:2_2:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:3_3:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:4_4:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:5_5:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:6_6:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:2:cols:7_7:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr id="tableRow">
+                                                            <td class="feedHeader"><span
+                                                                    id="subContains:carvisitImpNAHead:feed:3:dID">28.07.2024</span>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:0_0:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:1_1:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:2_2:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:3_3:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:4_4:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:5_5:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:6_6:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:3:cols:7_7:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">39</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr id="tableRow">
+                                                            <td class="feedHeader"><span
+                                                                    id="subContains:carvisitImpNAHead:feed:4:dID">29.07.2024</span>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:4:cols:0_0:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:4:cols:1_1:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:4:cols:2_2:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="mover_436_3(this);"
+                                                                onmouseout="mout_436_3(this);"
+                                                                onclick="findAndClickSlot_436_3(this);" title="">
+                                                                <a href="#"
+                                                                    onclick="return oamSubmitForm('subContains:carvisitImpNAHead','subContains:carvisitImpNAHead:feed:4:cols:3_3:j_id_jsp_1249178646_215');"
+                                                                    class="feedLinkNormal">40</a>
+                                                            </td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                            <td class="feedCellNormal" onmouseover="" onmouseout=""
+                                                                onclick="" title=""></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-auto"><span class="form-label me-3">Не нашли требуемого
+                                                    тайм-слота?</span><input class="btn btn-standart btn-sm"
+                                                    id="subContains:carvisitImpNAHead:j_id_jsp_1249178646_219"
+                                                    name="subContains:carvisitImpNAHead:j_id_jsp_1249178646_219"
+                                                    onclick="A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'oncomplete':function(request,event,data){document.getElementById('subContains:getFT').component.show();},'similarityGroupingId':'subContains:carvisitImpNAHead:j_id_jsp_1249178646_219','parameters':{'subContains:carvisitImpNAHead:j_id_jsp_1249178646_219':'subContains:carvisitImpNAHead:j_id_jsp_1249178646_219'} ,'containerId':'j_id_jsp_1242711492_0'} );return false;"
+                                                    value="Отправить запрос на тайм-слот" type="button"></div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-auto"><span class="feedMsg">Внимание! Данные об
+                                                    остаточной емкости тайм-слотов могут
+                                                    измениться после добавления контейнеров в визит.</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <script id="subContains:carvisitImpNAHead:j_id_jsp_1249178646_223"
+                                    type="text/javascript">< !-
+                                            //<![CDATA[
+                                            updateSlotsPanel=function() { A4J.AJAX.Submit('subContains:carvisitImpNAHead', null, { 'similarityGroupingId': 'subContains:carvisitImpNAHead:j_id_jsp_1249178646_223', 'parameters': { 'subContains:carvisitImpNAHead:j_id_jsp_1249178646_223': 'subContains:carvisitImpNAHead:j_id_jsp_1249178646_223' }, 'containerId': 'j_id_jsp_1242711492_0' }) };
+                                        //]]>
+                                        //--></script>
+                                <script type="text/javascript">< !-
+ var slots_436_3_refreshTimeout = 30;
+
+                                    //--></script>
+                                <script type="text/javascript">
+                                    var slots_436_3_timeSlotRefreshButtonId = "subContains:carvisitImpNAHead:refreshSlot";
+
+                                    function local_onSlotsUpdateStart() {
+                                        slots_436_3_onSlotsUpdateStart(slots_436_3_timeSlotRefreshButtonId);
+                                    }
+
+                                    function local_onSlotsUpdateComplete() {
+                                        slots_436_3_onSlotsUpdateComplete(slots_436_3_timeSlotRefreshButtonId, slots_436_3_refreshTimeout);
+                                    }
+                                </script>
+
+                                <script type="text/javascript">
+                                    local_onSlotsUpdateComplete();
+                                </script>
+                            </div>
+                        </div>
+                        <div id="subContains:carvisitImpNAHead:ajaxButtonsPanel" class="row my-2">
+                            <div class="col-auto me-auto"><input id="subContains:carvisitImpNAHead:printCarvisit"
+                                    name="subContains:carvisitImpNAHead:printCarvisit" type="submit" value="Печать"
+                                    title="АМ визит еще не создан" class="btn btn-standart me-2"
+                                    disabled="disabled"><input class="btn btn-standart me-2"
+                                    id="subContains:carvisitImpNAHead:save" name="subContains:carvisitImpNAHead:save"
+                                    onclick="fct_disableButtonsInArea('subContains:carvisitImpNAHead:pageWorkBody');;A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'oncomplete':function(request,event,data){if(false){document.getElementById('subContains:chaPanel').component.show();}},'similarityGroupingId':'subContains:carvisitImpNAHead:save','parameters':{'subContains:carvisitImpNAHead:save':'subContains:carvisitImpNAHead:save'} ,'containerId':'j_id_jsp_1242711492_0'} );return false;"
+                                    value="Создать" type="button"><input class="btn btn-standart me-2"
+                                    id="subContains:carvisitImpNAHead:ok" name="subContains:carvisitImpNAHead:ok"
+                                    onclick="fct_disableButtonsInArea('subContains:carvisitImpNAHead:pageWorkBody');;A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'oncomplete':function(request,event,data){if(false){document.getElementById('subContains:chaPanel').component.show();}},'similarityGroupingId':'subContains:carvisitImpNAHead:ok','parameters':{'subContains:carvisitImpNAHead:ok':'subContains:carvisitImpNAHead:ok'} ,'containerId':'j_id_jsp_1242711492_0'} );return false;"
+                                    value="Ok" title="Сохранить визит и выйти из формы редактирования" type="button">
+                            </div>
+                            <div class="col-auto">
+                                <div class="align-middle mb-2 text-right"><span class="form-label me-3">Состояние
+                                        документа:</span><span class="form-value-element">Отсутствует</span><input
+                                        class="btn btn-standart ms-3" id="subContains:carvisitImpNAHead:transit"
+                                        name="subContains:carvisitImpNAHead:transit"
+                                        onclick="fct_disableButtonsInArea('subContains:carvisitImpNAHead:pageWorkBody');;A4J.AJAX.Submit('subContains:carvisitImpNAHead',event,{'oncomplete':function(request,event,data){if(false){document.getElementById('subContains:chaPanel').component.show();}},'similarityGroupingId':'subContains:carvisitImpNAHead:transit','parameters':{'subContains:carvisitImpNAHead:transit':'subContains:carvisitImpNAHead:transit'} ,'containerId':'j_id_jsp_1242711492_0'} );return false;"
+                                        value="Оформить" type="button"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+        document.querySelectorAll('.button').forEach(button => {
+            button.addEventListener('click', function () {
+                // Удаляем класс "active" у всех кнопок
+                document.querySelectorAll('.button').forEach(btn => btn.classList.remove('active'));
+                // Добавляем класс "active" только к нажатой кнопке
+                this.classList.add('active');
+            });
+        });
+    </script>
+    <script>
+        document.getElementById('menuButton').addEventListener('click', function () {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('show');
+        });
+
+        const items = document.querySelectorAll('#dropdownMenu .gwt-MenuItem');
+        items.forEach(item => {
+            item.addEventListener('click', function () {
+                const selectedText = this.textContent.trim();
+                document.getElementById('selectedOption').textContent = selectedText;
+                document.getElementById('dropdownMenu').classList.remove('show');
+            });
+        });
+    </script>
+</body>
+
+</html>
